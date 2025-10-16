@@ -1,0 +1,1101 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>CleanCity - Report & Collect</title>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Roboto:400,700&display=swap">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css"/>
+  <style>
+    :root {
+      --primary-color: #234099;
+      --secondary-color: #4e84e6;
+      --light-bg: #f2f6fc;
+      --card-bg: #fff;
+      --text-color: #234099;
+      --border-color: #b9c8e6;
+      --success-color: #27ae60;
+      --warning-color: #e74c3c;
+      --collector-color: #8e44ad;
+      --shadow: 0 4px 24px rgba(34,34,98,.12);
+    }
+    
+    * {
+      box-sizing: border-box;
+    }
+    
+    body { 
+      background: var(--light-bg); 
+      font-family: 'Roboto', Arial, sans-serif; 
+      margin: 0; 
+      padding: 0;
+      color: var(--text-color);
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    
+    .container { 
+      max-width: 450px; 
+      background: var(--card-bg); 
+      margin: 20px auto; 
+      box-shadow: var(--shadow); 
+      border-radius: 12px; 
+      padding: 32px 28px 24px 28px;
+      position: relative;
+    }
+    
+    .login-container, .register-container {
+      display: block;
+    }
+    
+    .app-container {
+      display: none;
+    }
+    
+    h2 { 
+      color: var(--primary-color); 
+      text-align: center; 
+      margin-bottom: 18px; 
+      font-size: 1.6rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+    }
+    
+    .collector-header {
+      color: var(--collector-color);
+    }
+    
+    .user-type {
+      display: flex;
+      margin-bottom: 20px;
+      border-radius: 8px;
+      overflow: hidden;
+      border: 1px solid var(--border-color);
+    }
+    
+    .user-option {
+      flex: 1;
+      text-align: center;
+      padding: 12px;
+      cursor: pointer;
+      background: #f8fbff;
+      transition: all 0.3s;
+    }
+    
+    .user-option.active {
+      background: var(--primary-color);
+      color: white;
+    }
+    
+    .collector-option.active {
+      background: var(--collector-color);
+    }
+    
+    .form-section {
+      margin-bottom: 25px;
+    }
+    
+    label { 
+      font-weight: 700; 
+      color: var(--primary-color); 
+      margin-bottom: 6px; 
+      display: block;
+    }
+    
+    input[type="text"], input[type="password"], input[type="email"], textarea, select { 
+      width: 100%; 
+      border: 1.2px solid var(--border-color); 
+      border-radius: 7px; 
+      padding: 12px; 
+      margin-bottom: 15px; 
+      font-size: 1rem; 
+      background: #f8fbff; 
+      color: var(--text-color); 
+      transition: border 0.3s;
+    }
+    
+    input[type="text"]:focus, input[type="password"]:focus, input[type="email"]:focus, textarea:focus, select:focus { 
+      border-color: var(--primary-color); 
+      outline: none;
+      box-shadow: 0 0 0 2px rgba(35, 64, 153, 0.2);
+    }
+    
+    textarea { 
+      resize: vertical; 
+      min-height: 80px; 
+      font-family: inherit;
+    }
+    
+    .file-upload-container {
+      position: relative;
+      margin-bottom: 16px;
+    }
+    
+    .file-upload-label {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 12px;
+      background: #f8fbff;
+      border: 1.2px dashed var(--border-color);
+      border-radius: 7px;
+      cursor: pointer;
+      transition: all 0.3s;
+    }
+    
+    .file-upload-label:hover {
+      background: #eef4ff;
+      border-color: var(--primary-color);
+    }
+    
+    input[type="file"] { 
+      position: absolute;
+      opacity: 0;
+      width: 100%;
+      height: 100%;
+      cursor: pointer;
+    }
+    
+    button { 
+      background: linear-gradient(90deg, var(--primary-color) 60%, var(--secondary-color) 100%); 
+      color: #fff; 
+      font-weight: 600; 
+      border: none; 
+      border-radius: 7px; 
+      padding: 14px 0; 
+      width: 100%; 
+      font-size: 1.1rem; 
+      cursor: pointer; 
+      margin-top: 10px; 
+      box-shadow: 0 2px 8px rgba(34,64,153,0.1);
+      transition: all 0.3s;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+    }
+    
+    .secondary-btn {
+      background: transparent;
+      color: var(--primary-color);
+      border: 1px solid var(--primary-color);
+    }
+    
+    .collector-btn {
+      background: linear-gradient(90deg, var(--collector-color) 60%, #b57edc 100%);
+    }
+    
+    button:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 4px 12px rgba(34,64,153,0.2);
+    }
+    
+    button:active {
+      transform: translateY(0);
+    }
+    
+    .secondary-btn:hover {
+      background: #f8fbff;
+    }
+    
+    .message { 
+      margin-top: 14px; 
+      padding: 12px;
+      border-radius: 7px;
+      text-align: center; 
+      font-size: 1.08rem; 
+      font-weight: 700;
+      display: none;
+    }
+    
+    .success { 
+      background-color: rgba(39, 174, 96, 0.1);
+      color: var(--success-color);
+      border: 1px solid rgba(39, 174, 96, 0.3);
+    }
+    
+    .error {
+      background-color: rgba(231, 76, 60, 0.1);
+      color: var(--warning-color);
+      border: 1px solid rgba(231, 76, 60, 0.3);
+    }
+    
+    .preview { 
+      margin-bottom: 11px; 
+      text-align: center;
+    }
+    
+    .preview img { 
+      max-width: 100%; 
+      max-height: 200px; 
+      border-radius: 8px; 
+      box-shadow: 0 2px 10px rgba(34,64,153,.08); 
+      margin-top: 8px;
+    }
+    
+    .report-list { 
+      margin-top: 29px;
+    }
+    
+    .report-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    
+    .report-item { 
+      background: #f8fbff; 
+      border-left: 5px solid var(--primary-color); 
+      border-radius: 8px; 
+      box-shadow: 0 2px 8px rgba(34,64,153,0.07); 
+      padding: 15px 17px; 
+      margin-bottom: 13px;
+      transition: transform 0.3s;
+    }
+    
+    .collector-report {
+      border-left-color: var(--collector-color);
+    }
+    
+    .report-item:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 4px 12px rgba(34,64,153,0.1);
+    }
+    
+    .report-title { 
+      font-size: 1.15rem; 
+      font-weight: 700; 
+      color: var(--primary-color); 
+      margin-bottom: 8px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    
+    .collector-title {
+      color: var(--collector-color);
+    }
+    
+    .report-category {
+      display: inline-block;
+      padding: 4px 8px;
+      background: var(--primary-color);
+      color: white;
+      border-radius: 4px;
+      font-size: 0.8rem;
+      margin-left: 10px;
+    }
+    
+    .collector-category {
+      background: var(--collector-color);
+    }
+    
+    .report-desc { 
+      font-size: 1rem; 
+      color: #4663a8; 
+      margin-bottom: 8px;
+      line-height: 1.4;
+    }
+    
+    .report-meta {
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.85rem;
+      color: #7a8cc0;
+      margin-top: 10px;
+    }
+    
+    .report-img { 
+      display: block; 
+      max-width: 100%; 
+      max-height: 200px; 
+      margin-top: 10px; 
+      border-radius: 8px; 
+      border: 1px solid var(--border-color); 
+      box-shadow: 0 1px 6px rgba(34,64,153,0.07);
+    }
+    
+    .empty-state {
+      text-align: center;
+      padding: 20px;
+      color: #7a8cc0;
+    }
+    
+    .empty-state i {
+      font-size: 3rem;
+      margin-bottom: 15px;
+      color: #b9c8e6;
+    }
+    
+    .tabs {
+      display: flex;
+      margin-bottom: 20px;
+      border-bottom: 1px solid var(--border-color);
+    }
+    
+    .tab {
+      flex: 1;
+      text-align: center;
+      padding: 12px;
+      cursor: pointer;
+      font-weight: 600;
+      transition: all 0.3s;
+      border-bottom: 3px solid transparent;
+    }
+    
+    .tab.active {
+      color: var(--primary-color);
+      border-bottom: 3px solid var(--primary-color);
+    }
+    
+    .collector-tab.active {
+      color: var(--collector-color);
+      border-bottom: 3px solid var(--collector-color);
+    }
+    
+    .tab-content {
+      display: none;
+    }
+    
+    .tab-content.active {
+      display: block;
+    }
+    
+    .status-badge {
+      display: inline-block;
+      padding: 4px 10px;
+      border-radius: 20px;
+      font-size: 0.8rem;
+      font-weight: 600;
+    }
+    
+    .status-pending {
+      background: #fff3cd;
+      color: #856404;
+    }
+    
+    .status-resolved {
+      background: #d1ecf1;
+      color: #0c5460;
+    }
+    
+    .status-collected {
+      background: #d4edda;
+      color: #155724;
+    }
+    
+    .logout-btn {
+      position: absolute;
+      top: 20px;
+      right: 20px;
+      background: transparent;
+      color: var(--text-color);
+      border: 1px solid var(--border-color);
+      padding: 8px 15px;
+      border-radius: 5px;
+      font-size: 0.9rem;
+      width: auto;
+    }
+    
+    .logout-btn:hover {
+      background: #f8fbff;
+    }
+    
+    .collector-logout {
+      color: var(--collector-color);
+      border-color: var(--collector-color);
+    }
+    
+    .auth-switch {
+      text-align: center;
+      margin-top: 20px;
+    }
+    
+    .auth-switch a {
+      color: var(--primary-color);
+      text-decoration: none;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    
+    .auth-switch a:hover {
+      text-decoration: underline;
+    }
+    
+    .password-requirements {
+      font-size: 0.8rem;
+      color: #7a8cc0;
+      margin-top: -10px;
+      margin-bottom: 15px;
+    }
+    
+    @media (max-width: 600px) {
+      .container {
+        max-width: 98vw; 
+        padding: 17px 4vw 19px 4vw;
+        margin: 20px auto;
+      } 
+      
+      h2 {
+        font-size: 1.3rem;
+      }
+      
+      .report-header {
+        flex-direction: column;
+        align-items: flex-start;
+      }
+      
+      .report-meta {
+        flex-direction: column;
+        gap: 5px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <!-- Login Container -->
+  <div class="container login-container" id="loginContainer">
+    <h2><i class="fa-solid fa-trash-can"></i> CleanCity Portal</h2>
+    
+    <div class="user-type">
+      <div class="user-option active" data-type="public">Public User</div>
+      <div class="user-option collector-option" data-type="collector">Garbage Collector</div>
+    </div>
+    
+    <form id="loginForm">
+      <div class="form-section">
+        <label for="username"><i class="fa-solid fa-user"></i> Username:</label>
+        <input type="text" id="username" required placeholder="Enter your username">
+      </div>
+      
+      <div class="form-section">
+        <label for="password"><i class="fa-solid fa-lock"></i> Password:</label>
+        <input type="password" id="password" required placeholder="Enter your password">
+      </div>
+      
+      <button type="submit" id="loginBtn"><i class="fa-solid fa-right-to-bracket"></i> Login</button>
+    </form>
+    
+    <div class="message error" id="loginErrorMsg">
+      <i class="fa-solid fa-circle-exclamation"></i> Invalid credentials!
+    </div>
+    
+    <div class="auth-switch">
+      Don't have an account? <a id="showRegister">Register here</a>
+    </div>
+
+    <div class="form-section" style="text-align: center; margin-top: 20px; font-size: 0.9rem; color: #666;">
+      <p><strong>Demo Accounts:</strong></p>
+      <p>Public User: user / password123</p>
+      <p>Garbage Collector: collector / collector123</p>
+    </div>
+  </div>
+  
+  <!-- Register Container -->
+  <div class="container register-container" id="registerContainer" style="display: none;">
+    <h2><i class="fa-solid fa-user-plus"></i> Create Account</h2>
+    
+    <div class="user-type">
+      <div class="user-option active" data-type="public">Public User</div>
+      <div class="user-option collector-option" data-type="collector">Garbage Collector</div>
+    </div>
+    
+    <form id="registerForm">
+      <div class="form-section">
+        <label for="regName"><i class="fa-solid fa-id-card"></i> Full Name:</label>
+        <input type="text" id="regName" required placeholder="Enter your full name">
+      </div>
+      
+      <div class="form-section">
+        <label for="regEmail"><i class="fa-solid fa-envelope"></i> Email:</label>
+        <input type="email" id="regEmail" required placeholder="Enter your email">
+      </div>
+      
+      <div class="form-section">
+        <label for="regUsername"><i class="fa-solid fa-user"></i> Username:</label>
+        <input type="text" id="regUsername" required placeholder="Choose a username">
+      </div>
+      
+      <div class="form-section">
+        <label for="regPassword"><i class="fa-solid fa-lock"></i> Password:</label>
+        <input type="password" id="regPassword" required placeholder="Create a password">
+        <div class="password-requirements">
+          Password must be at least 6 characters long
+        </div>
+      </div>
+      
+      <div class="form-section">
+        <label for="regConfirmPassword"><i class="fa-solid fa-lock"></i> Confirm Password:</label>
+        <input type="password" id="regConfirmPassword" required placeholder="Confirm your password">
+      </div>
+      
+      <button type="submit" id="registerBtn"><i class="fa-solid fa-user-plus"></i> Create Account</button>
+    </form>
+    
+    <div class="message success" id="registerSuccessMsg">
+      <i class="fa-solid fa-circle-check"></i> Account created successfully!
+    </div>
+    
+    <div class="message error" id="registerErrorMsg">
+      <i class="fa-solid fa-circle-exclamation"></i> <span id="registerErrorText"></span>
+    </div>
+    
+    <div class="auth-switch">
+      Already have an account? <a id="showLogin">Login here</a>
+    </div>
+  </div>
+  
+  <!-- App Container for Public Users -->
+  <div class="container app-container" id="publicApp">
+    <button class="logout-btn" id="publicLogout"><i class="fa-solid fa-right-from-bracket"></i> Logout</button>
+    
+    <h2>
+      <i class="fa-solid fa-shield-virus"></i>
+      Report Mosquito Breeding/Garbage Sites
+    </h2>
+    
+    <div class="tabs">
+      <div class="tab active" data-tab="report">Report Issue</div>
+      <div class="tab" data-tab="reports">My Reports</div>
+    </div>
+    
+    <div class="tab-content active" id="report-tab">
+      <form id="reportForm">
+        <div class="form-section">
+          <label for="category"><i class="fa-solid fa-tags"></i> Problem Type:</label>
+          <select id="category" required>
+            <option value="">Select Problem Type</option>
+            <option value="mosquito">Mosquito Problem</option>
+            <option value="garbage">Garbage Problem</option>
+            <option value="water">Stagnant Water</option>
+            <option value="drain">Blocked Drain</option>
+            <option value="other">Other Problem</option>
+          </select>
+        </div>
+        
+        <div class="form-section">
+          <label for="address"><i class="fa-solid fa-location-dot"></i> Address/Location:</label>
+          <input type="text" id="address" required placeholder="Enter location details">
+        </div>
+        
+        <div class="form-section">
+          <label for="description"><i class="fa-solid fa-comment-dots"></i> Description:</label>
+          <textarea id="description" required placeholder="Describe the problem in detail"></textarea>
+        </div>
+        
+        <div class="form-section">
+          <label><i class="fa-solid fa-camera-retro"></i> Upload Photo:</label>
+          <div class="file-upload-container">
+            <label class="file-upload-label" for="image">
+              <i class="fa-solid fa-cloud-upload-alt"></i>
+              <span id="file-name">Choose file or use camera</span>
+            </label>
+            <input type="file" id="image" accept="image/*" capture="environment" required>
+          </div>
+          <div class="preview" id="imagePreview"></div>
+        </div>
+        
+        <button type="submit"><i class="fa-solid fa-paper-plane"></i> Submit Report</button>
+      </form>
+      
+      <div class="message success" id="successMsg">
+        <i class="fa-solid fa-circle-check"></i> Report submitted successfully!
+      </div>
+      
+      <div class="message error" id="errorMsg">
+        <i class="fa-solid fa-circle-exclamation"></i> Please fill all fields!
+      </div>
+    </div>
+    
+    <div class="tab-content" id="reports-tab">
+      <div class="report-list" id="reportList">
+        <div class="empty-state" id="emptyState">
+          <i class="fa-solid fa-clipboard-list"></i>
+          <p>No reports yet</p>
+        </div>
+      </div>
+    </div>
+  </div>
+  
+  <!-- App Container for Garbage Collectors -->
+  <div class="container app-container" id="collectorApp">
+    <button class="logout-btn collector-logout" id="collectorLogout"><i class="fa-solid fa-right-from-bracket"></i> Logout</button>
+    
+    <h2 class="collector-header">
+      <i class="fa-solid fa-truck"></i>
+      Garbage Collection Dashboard
+    </h2>
+    
+    <div class="tabs">
+      <div class="tab collector-tab active" data-tab="collector-tasks">Collection Tasks</div>
+      <div class="tab collector-tab" data-tab="collector-completed">Completed</div>
+    </div>
+    
+    <div class="tab-content active" id="collector-tasks-tab">
+      <div class="report-list" id="collectorTaskList">
+        <div class="empty-state" id="collectorEmptyState">
+          <i class="fa-solid fa-clipboard-check"></i>
+          <p>No pending collection tasks</p>
+        </div>
+      </div>
+    </div>
+    
+    <div class="tab-content" id="collector-completed-tab">
+      <div class="report-list" id="collectorCompletedList">
+        <div class="empty-state">
+          <i class="fa-solid fa-check-circle"></i>
+          <p>No completed tasks yet</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // Initialize demo accounts if they don't exist
+    function initializeDemoAccounts() {
+      const users = getUsers();
+      
+      // Check if demo public user exists
+      if (!users.find(user => user.username === 'user')) {
+        users.push({
+          id: 1,
+          name: 'Demo User',
+          email: 'user@demo.com',
+          username: 'user',
+          password: 'password123',
+          type: 'public',
+          createdAt: new Date().toISOString()
+        });
+      }
+      
+      // Check if demo collector exists
+      if (!users.find(user => user.username === 'collector')) {
+        users.push({
+          id: 2,
+          name: 'Demo Collector',
+          email: 'collector@demo.com',
+          username: 'collector',
+          password: 'collector123',
+          type: 'collector',
+          createdAt: new Date().toISOString()
+        });
+      }
+      
+      saveUsers(users);
+    }
+
+    // User management functions
+    function getUsers() {
+      return JSON.parse(localStorage.getItem('users') || '[]');
+    }
+    
+    function saveUsers(users) {
+      localStorage.setItem('users', JSON.stringify(users));
+    }
+    
+    function getUserByUsername(username) {
+      const users = getUsers();
+      return users.find(user => user.username === username);
+    }
+    
+    // Initialize demo accounts when page loads
+    initializeDemoAccounts();
+    
+    // User type selection
+    document.querySelectorAll('.user-option').forEach(option => {
+      option.addEventListener('click', function() {
+        // Get the container this option is in
+        const container = this.closest('.container');
+        
+        // Remove active class from all options in this container
+        container.querySelectorAll('.user-option').forEach(opt => {
+          opt.classList.remove('active');
+        });
+        
+        // Add active class to clicked option
+        this.classList.add('active');
+      });
+    });
+    
+    // Switch between login and register
+    document.getElementById('showRegister').addEventListener('click', () => {
+      document.getElementById('loginContainer').style.display = 'none';
+      document.getElementById('registerContainer').style.display = 'block';
+      // Reset form
+      document.getElementById('registerForm').reset();
+      document.getElementById('registerErrorMsg').style.display = 'none';
+      document.getElementById('registerSuccessMsg').style.display = 'none';
+    });
+    
+    document.getElementById('showLogin').addEventListener('click', () => {
+      document.getElementById('registerContainer').style.display = 'none';
+      document.getElementById('loginContainer').style.display = 'block';
+      // Reset form
+      document.getElementById('loginForm').reset();
+      document.getElementById('loginErrorMsg').style.display = 'none';
+    });
+    
+    // Registration functionality
+    document.getElementById('registerForm').onsubmit = function(e) {
+      e.preventDefault();
+      
+      const name = document.getElementById('regName').value;
+      const email = document.getElementById('regEmail').value;
+      const username = document.getElementById('regUsername').value;
+      const password = document.getElementById('regPassword').value;
+      const confirmPassword = document.getElementById('regConfirmPassword').value;
+      const userType = document.querySelector('#registerContainer .user-option.active').dataset.type;
+      
+      // Validation
+      if (password.length < 6) {
+        showRegisterError('Password must be at least 6 characters long');
+        return;
+      }
+      
+      if (password !== confirmPassword) {
+        showRegisterError('Passwords do not match');
+        return;
+      }
+      
+      // Check if username already exists
+      if (getUserByUsername(username)) {
+        showRegisterError('Username already exists');
+        return;
+      }
+      
+      // Create new user
+      const users = getUsers();
+      const newUser = {
+        id: Date.now(),
+        name: name,
+        email: email,
+        username: username,
+        password: password,
+        type: userType,
+        createdAt: new Date().toISOString()
+      };
+      
+      users.push(newUser);
+      saveUsers(users);
+      
+      // Show success message
+      document.getElementById('registerSuccessMsg').style.display = 'block';
+      document.getElementById('registerErrorMsg').style.display = 'none';
+      
+      // Redirect to login after 2 seconds
+      setTimeout(() => {
+        document.getElementById('registerContainer').style.display = 'none';
+        document.getElementById('loginContainer').style.display = 'block';
+        document.getElementById('registerForm').reset();
+        document.getElementById('registerSuccessMsg').style.display = 'none';
+      }, 2000);
+    };
+    
+    function showRegisterError(message) {
+      document.getElementById('registerErrorText').textContent = message;
+      document.getElementById('registerErrorMsg').style.display = 'block';
+      document.getElementById('registerSuccessMsg').style.display = 'none';
+    }
+    
+    // Login functionality
+    document.getElementById('loginForm').onsubmit = function(e) {
+      e.preventDefault();
+      
+      const username = document.getElementById('username').value;
+      const password = document.getElementById('password').value;
+      const userType = document.querySelector('#loginContainer .user-option.active').dataset.type;
+      
+      console.log('Login attempt:', { username, password, userType });
+      
+      // Find user
+      const user = getUserByUsername(username);
+      
+      if (user && user.password === password && user.type === userType) {
+        console.log('Login successful:', user);
+        // Successful login
+        document.getElementById('loginContainer').style.display = 'none';
+        document.getElementById('loginErrorMsg').style.display = 'none';
+        
+        if (userType === 'public') {
+          document.getElementById('publicApp').style.display = 'block';
+          // Store current user
+          localStorage.setItem('currentUser', JSON.stringify(user));
+        } else if (userType === 'collector') {
+          document.getElementById('collectorApp').style.display = 'block';
+          // Store current user
+          localStorage.setItem('currentUser', JSON.stringify(user));
+          loadCollectorTasks();
+        }
+      } else {
+        console.log('Login failed');
+        // Show error
+        document.getElementById('loginErrorMsg').style.display = 'block';
+        setTimeout(() => {
+          document.getElementById('loginErrorMsg').style.display = 'none';
+        }, 3000);
+      }
+    };
+    
+    // Logout functionality
+    document.getElementById('publicLogout').addEventListener('click', () => {
+      document.getElementById('publicApp').style.display = 'none';
+      document.getElementById('loginContainer').style.display = 'block';
+      document.getElementById('loginForm').reset();
+      localStorage.removeItem('currentUser');
+    });
+    
+    document.getElementById('collectorLogout').addEventListener('click', () => {
+      document.getElementById('collectorApp').style.display = 'none';
+      document.getElementById('loginContainer').style.display = 'block';
+      document.getElementById('loginForm').reset();
+      localStorage.removeItem('currentUser');
+    });
+    
+    // Tab switching functionality
+    document.querySelectorAll('.tab').forEach(tab => {
+      tab.addEventListener('click', () => {
+        // Remove active class from all tabs and contents in the same container
+        const container = tab.closest('.container');
+        container.querySelectorAll('.tab').forEach(t => t.classList.remove('active'));
+        container.querySelectorAll('.tab-content').forEach(c => c.classList.remove('active'));
+        
+        // Add active class to clicked tab and corresponding content
+        tab.classList.add('active');
+        container.querySelector(`#${tab.dataset.tab}-tab`).classList.add('active');
+      });
+    });
+    
+    // File upload preview and name display
+    document.getElementById('image').onchange = function () {
+      const imagePreview = document.getElementById('imagePreview');
+      const fileName = document.getElementById('file-name');
+      imagePreview.innerHTML = '';
+      
+      const file = this.files[0];
+      if (file) {
+        fileName.textContent = file.name;
+        const reader = new FileReader();
+        reader.onload = function (evt) {
+          imagePreview.innerHTML = '<img src="' + evt.target.result + '" alt="Preview">';
+        };
+        reader.readAsDataURL(file);
+      } else {
+        fileName.textContent = 'Choose file or use camera';
+      }
+    };
+    
+    // Form submission for public users
+    document.getElementById('reportForm').onsubmit = function (e) {
+      e.preventDefault();
+      
+      const address = document.getElementById('address').value;
+      const description = document.getElementById('description').value;
+      const category = document.getElementById('category').value;
+      const imageInput = document.getElementById('image');
+      const file = imageInput.files[0];
+      
+      // Validation
+      if (!address || !description || !category || !file) {
+        document.getElementById('errorMsg').style.display = "block";
+        setTimeout(() => {
+          document.getElementById('errorMsg').style.display = "none";
+        }, 3000);
+        return;
+      }
+      
+      if (file) {
+        const reader = new FileReader();
+        reader.onload = function (evt) {
+          const imgData = evt.target.result;
+          const reportId = Date.now();
+          const categoryText = getCategoryText(category);
+          const currentUser = JSON.parse(localStorage.getItem('currentUser') || '{}');
+          
+          const reportDiv = document.createElement('div');
+          reportDiv.classList.add('report-item');
+          reportDiv.dataset.id = reportId;
+          reportDiv.innerHTML = `
+            <div class="report-header">
+              <div class="report-title">
+                <i class="fa-solid fa-location-dot"></i> ${address}
+                <span class="report-category">${categoryText}</span>
+              </div>
+              <span class="status-badge status-pending">Pending</span>
+            </div>
+            <div class="report-desc"><i class="fa-solid fa-comment-dots"></i> ${description}</div>
+            <img class="report-img" src="${imgData}" alt="Reported Image">
+            <div class="report-meta">
+              <span><i class="fa-solid fa-calendar"></i> ${new Date().toLocaleDateString('en-US')}</span>
+              <span><i class="fa-solid fa-clock"></i> ${new Date().toLocaleTimeString('en-US', {hour: '2-digit', minute:'2-digit'})}</span>
+              <span><i class="fa-solid fa-user"></i> ${currentUser.name || 'User'}</span>
+            </div>
+          `;
+          
+          document.getElementById('reportList').appendChild(reportDiv);
+          document.getElementById('emptyState').style.display = "none";
+          
+          // Also add to collector tasks if it's a garbage problem
+          if (category === 'garbage') {
+            addToCollectorTasks(address, description, imgData, reportId, categoryText, currentUser.name || 'User');
+          }
+          
+          // Show success message
+          document.getElementById('successMsg').style.display = "block";
+          setTimeout(() => {
+            document.getElementById('successMsg').style.display = "none";
+          }, 3000);
+          
+          // Reset form
+          document.getElementById('reportForm').reset();
+          document.getElementById('imagePreview').innerHTML = '';
+          document.getElementById('file-name').textContent = 'Choose file or use camera';
+        };
+        reader.readAsDataURL(file);
+      }
+    };
+    
+    // Helper function to get category text
+    function getCategoryText(category) {
+      const categories = {
+        'mosquito': 'Mosquito',
+        'garbage': 'Garbage',
+        'water': 'Stagnant Water',
+        'drain': 'Blocked Drain',
+        'other': 'Other'
+      };
+      return categories[category] || 'Other';
+    }
+    
+    // Add garbage reports to collector tasks
+    function addToCollectorTasks(address, description, imgData, reportId, categoryText, reporterName) {
+      const task = {
+        id: reportId,
+        address: address,
+        description: description,
+        imgData: imgData,
+        category: categoryText,
+        reporter: reporterName,
+        date: new Date().toLocaleDateString('en-US'),
+        time: new Date().toLocaleTimeString('en-US', {hour: '2-digit', minute:'2-digit'})
+      };
+      
+      let tasks = JSON.parse(localStorage.getItem('collectorTasks') || '[]');
+      tasks.push(task);
+      localStorage.setItem('collectorTasks', JSON.stringify(tasks));
+    }
+    
+    // Load collector tasks
+    function loadCollectorTasks() {
+      const taskList = document.getElementById('collectorTaskList');
+      const completedList = document.getElementById('collectorCompletedList');
+      taskList.innerHTML = '';
+      completedList.innerHTML = '';
+      
+      let tasks = JSON.parse(localStorage.getItem('collectorTasks') || '[]');
+      let completedTasks = JSON.parse(localStorage.getItem('completedTasks') || '[]');
+      
+      if (tasks.length === 0) {
+        document.getElementById('collectorEmptyState').style.display = 'block';
+      } else {
+        document.getElementById('collectorEmptyState').style.display = 'none';
+        
+        tasks.forEach(task => {
+          const taskDiv = document.createElement('div');
+          taskDiv.classList.add('report-item', 'collector-report');
+          taskDiv.dataset.id = task.id;
+          taskDiv.innerHTML = `
+            <div class="report-header">
+              <div class="report-title collector-title">
+                <i class="fa-solid fa-location-dot"></i> ${task.address}
+                <span class="report-category collector-category">${task.category}</span>
+              </div>
+              <span class="status-badge status-pending">Pending Collection</span>
+            </div>
+            <div class="report-desc"><i class="fa-solid fa-comment-dots"></i> ${task.description}</div>
+            <div class="report-meta">
+              <span><i class="fa-solid fa-user"></i> Reported by: ${task.reporter}</span>
+              <span><i class="fa-solid fa-calendar"></i> ${task.date}</span>
+              <span><i class="fa-solid fa-clock"></i> ${task.time}</span>
+            </div>
+            <img class="report-img" src="${task.imgData}" alt="Reported Image">
+            <button class="collector-btn" style="margin-top: 10px; width: 100%;" onclick="markAsCollected(${task.id})">
+              <i class="fa-solid fa-check"></i> Mark as Collected
+            </button>
+          `;
+          taskList.appendChild(taskDiv);
+        });
+      }
+      
+      if (completedTasks.length === 0) {
+        completedList.innerHTML = '<div class="empty-state"><i class="fa-solid fa-check-circle"></i><p>No completed tasks yet</p></div>';
+      } else {
+        completedTasks.forEach(task => {
+          const taskDiv = document.createElement('div');
+          taskDiv.classList.add('report-item', 'collector-report');
+          taskDiv.innerHTML = `
+            <div class="report-header">
+              <div class="report-title collector-title">
+                <i class="fa-solid fa-location-dot"></i> ${task.address}
+                <span class="report-category collector-category">${task.category}</span>
+              </div>
+              <span class="status-badge status-collected">Collected</span>
+            </div>
+            <div class="report-desc"><i class="fa-solid fa-comment-dots"></i> ${task.description}</div>
+            <div class="report-meta">
+              <span><i class="fa-solid fa-user"></i> Reported by: ${task.reporter}</span>
+              <span><i class="fa-solid fa-calendar"></i> ${task.date}</span>
+              <span><i class="fa-solid fa-clock"></i> ${task.time}</span>
+              <span><i class="fa-solid fa-user-check"></i> Collected by: You</span>
+            </div>
+          `;
+          completedList.appendChild(taskDiv);
+        });
+      }
+    }
+    
+    // Mark task as collected
+    function markAsCollected(taskId) {
+      let tasks = JSON.parse(localStorage.getItem('collectorTasks') || '[]');
+      let completedTasks = JSON.parse(localStorage.getItem('completedTasks') || '[]');
+      
+      const taskIndex = tasks.findIndex(task => task.id === taskId);
+      if (taskIndex !== -1) {
+        const completedTask = tasks[taskIndex];
+        completedTask.collectedDate = new Date().toLocaleDateString('en-US');
+        completedTask.collectedTime = new Date().toLocaleTimeString('en-US', {hour: '2-digit', minute:'2-digit'});
+        
+        completedTasks.push(completedTask);
+        tasks.splice(taskIndex, 1);
+        
+        localStorage.setItem('collectorTasks', JSON.stringify(tasks));
+        localStorage.setItem('completedTasks', JSON.stringify(completedTasks));
+        
+        loadCollectorTasks();
+      }
+    }
+    
+    // Check if there are any reports on page load
+    window.onload = function() {
+      if (document.getElementById('reportList').children.length <= 1) {
+        document.getElementById('emptyState').style.display = "block";
+      }
+      
+      // Check if user is already logged in
+      const currentUser = JSON.parse(localStorage.getItem('currentUser') || 'null');
+      if (currentUser) {
+        document.getElementById('loginContainer').style.display = 'none';
+        if (currentUser.type === 'public') {
+          document.getElementById('publicApp').style.display = 'block';
+        } else if (currentUser.type === 'collector') {
+          document.getElementById('collectorApp').style.display = 'block';
+          loadCollectorTasks();
+        }
+      }
+    };
+  </script>
+</body>
+</html>
